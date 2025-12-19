@@ -73,5 +73,501 @@
     "timestamp": 1766166371.8275115,
     "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
     "status": "success"
+  },
+  {
+    "timestamp": 1766171311.5216165,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "success"
+  },
+  {
+    "timestamp": 1766171319.4250875,
+    "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766171326.8871772,
+    "proxy": "104.253.77.219:5641:cxhytyoh:s1lnkdebw8bs",
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766174993.5327463,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "error",
+    "error": "local variable 'Options' referenced before assignment"
+  },
+  {
+    "timestamp": 1766174994.5387392,
+    "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+    "status": "error",
+    "error": "local variable 'Options' referenced before assignment"
+  },
+  {
+    "timestamp": 1766174995.5515358,
+    "proxy": "104.253.77.219:5641:cxhytyoh:s1lnkdebw8bs",
+    "status": "error",
+    "error": "local variable 'Options' referenced before assignment"
+  },
+  {
+    "timestamp": 1766174996.5627396,
+    "proxy": "31.58.26.105:6688:cxhytyoh:s1lnkdebw8bs",
+    "status": "error",
+    "error": "local variable 'Options' referenced before assignment"
+  },
+  {
+    "timestamp": 1766174997.5659466,
+    "proxy": "184.174.28.222:5237:cxhytyoh:s1lnkdebw8bs",
+    "status": "error",
+    "error": "local variable 'Options' referenced before assignment"
+  },
+  {
+    "timestamp": 1766174998.570747,
+    "proxy": "191.96.117.41:6796:cxhytyoh:s1lnkdebw8bs",
+    "status": "error",
+    "error": "local variable 'Options' referenced before assignment"
+  },
+  {
+    "timestamp": 1766174999.5770423,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "error",
+    "error": "local variable 'Options' referenced before assignment"
+  },
+  {
+    "timestamp": 1766175000.591091,
+    "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+    "status": "error",
+    "error": "local variable 'Options' referenced before assignment"
+  },
+  {
+    "timestamp": 1766175001.6041842,
+    "proxy": "104.253.77.219:5641:cxhytyoh:s1lnkdebw8bs",
+    "status": "error",
+    "error": "local variable 'Options' referenced before assignment"
+  },
+  {
+    "timestamp": 1766175002.6173434,
+    "proxy": "31.58.26.105:6688:cxhytyoh:s1lnkdebw8bs",
+    "status": "error",
+    "error": "local variable 'Options' referenced before assignment"
+  },
+  {
+    "timestamp": 1766175003.6275446,
+    "proxy": "184.174.28.222:5237:cxhytyoh:s1lnkdebw8bs",
+    "status": "error",
+    "error": "local variable 'Options' referenced before assignment"
+  },
+  {
+    "timestamp": 1766175004.6329875,
+    "proxy": "191.96.117.41:6796:cxhytyoh:s1lnkdebw8bs",
+    "status": "error",
+    "error": "local variable 'Options' referenced before assignment"
+  },
+  {
+    "timestamp": 1766175005.6486547,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "error",
+    "error": "local variable 'Options' referenced before assignment"
+  },
+  {
+    "timestamp": 1766175006.6631646,
+    "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+    "status": "error",
+    "error": "local variable 'Options' referenced before assignment"
+  },
+  {
+    "timestamp": 1766175162.6980317,
+    "proxy": {
+      "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175163.7071397,
+    "proxy": {
+      "proxy": "191.96.117.41:6796:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175164.721984,
+    "proxy": {
+      "proxy": "191.96.117.41:6796:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175165.72603,
+    "proxy": {
+      "proxy": "184.174.28.222:5237:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175166.7406363,
+    "proxy": {
+      "proxy": "31.58.26.105:6688:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175167.7559323,
+    "proxy": {
+      "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175168.7748935,
+    "proxy": {
+      "proxy": "191.96.117.41:6796:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175169.7919893,
+    "proxy": {
+      "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175170.8064077,
+    "proxy": {
+      "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175171.821084,
+    "proxy": {
+      "proxy": "191.96.117.41:6796:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175172.8241308,
+    "proxy": {
+      "proxy": "104.253.77.219:5641:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175291.4626646,
+    "proxy": {
+      "proxy": "31.58.26.105:6688:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175292.4676101,
+    "proxy": {
+      "proxy": "104.253.77.219:5641:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175293.4837794,
+    "proxy": {
+      "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175294.5006318,
+    "proxy": {
+      "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175295.5049999,
+    "proxy": {
+      "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175296.5197906,
+    "proxy": {
+      "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175297.5334606,
+    "proxy": {
+      "proxy": "184.174.28.222:5237:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175298.5484324,
+    "proxy": {
+      "proxy": "104.253.77.219:5641:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175299.5613809,
+    "proxy": {
+      "proxy": "31.58.26.105:6688:cxhytyoh:s1lnkdebw8bs",
+      "status": "idle"
+    },
+    "status": "error",
+    "error": "'dict' object has no attribute 'split'"
+  },
+  {
+    "timestamp": 1766175445.6159718,
+    "proxy": "104.253.77.219:5641:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766175464.1202471,
+    "proxy": "31.58.26.105:6688:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766175924.8868139,
+    "proxy": "31.58.26.105:6688:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766175973.8929462,
+    "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766176626.5010407,
+    "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766176657.609033,
+    "proxy": "184.174.28.222:5237:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766176688.8470109,
+    "proxy": "104.253.77.219:5641:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766176721.09032,
+    "proxy": "184.174.28.222:5237:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766176772.8362503,
+    "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766176805.3722684,
+    "proxy": "184.174.28.222:5237:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766176836.5290337,
+    "proxy": "184.174.28.222:5237:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766177247.5852578,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766177278.5487664,
+    "proxy": "31.58.26.105:6688:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766177310.1333842,
+    "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766178347.7475383,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766178403.1586785,
+    "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766178451.9214396,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766179757.8711908,
+    "proxy": "31.58.26.105:6688:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766179785.0251548,
+    "proxy": "184.174.28.222:5237:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766180033.912426,
+    "proxy": "184.174.28.222:5237:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766180143.8632588,
+    "proxy": "31.58.26.105:6688:cxhytyoh:s1lnkdebw8bs",
+    "email": "hieutran19978f90",
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766182563.6200016,
+    "proxy": "104.253.77.219:5641:cxhytyoh:s1lnkdebw8bs",
+    "email": "tuanphan199819jg",
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766182900.4233804,
+    "proxy": "104.253.77.219:5641:cxhytyoh:s1lnkdebw8bs",
+    "email": "minhphan2001bwq0",
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766183192.9504037,
+    "proxy": "184.174.28.222:5237:cxhytyoh:s1lnkdebw8bs",
+    "email": "khanhdang1991by04",
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766183208.8264174,
+    "proxy": "191.96.117.41:6796:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766185323.2031515,
+    "proxy": "191.96.117.41:6796:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766185365.1201432,
+    "proxy": "191.96.117.41:6796:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766185583.400123,
+    "proxy": "31.58.26.105:6688:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766185661.7877262,
+    "proxy": "104.253.77.219:5641:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766185676.0332918,
+    "proxy": "191.96.117.41:6796:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766185951.2485392,
+    "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+    "email": null,
+    "password": null,
+    "status": "failed"
   }
 ]

@@ -1,8 +1,121 @@
 {
   "steps": [
     { "type": "get", "url": "https://accounts.google.com" },
-    { "type": "sleep", "seconds": 3 },
-    { "type": "click", "by": "xpath", "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[3]/div/div[2]/div/div/div[1]/div/button/span" },
-    { "type": "sleep", "seconds": 500 }
+    { "type": "sleep", "seconds": 2 },
+
+    {
+      "type": "click",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[3]/div/div[2]/div/div/div[1]/div/button/span"
+    },
+    { "type": "sleep", "seconds": 1.5 },
+
+    {
+      "type": "click",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[3]/div/div[2]/div/div/div[2]/div/ul/li[1]/span[3]"
+    },
+    { "type": "sleep", "seconds": 1.5 },
+
+    {
+      "type": "input",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[2]/div/div/div/form/span/section/div/div/div/div[1]/div[1]/div/div[1]/div/div[1]/input",
+      "text": "{{random_first_name}}"
+    },
+    { "type": "sleep", "seconds": 1.5 },
+
+    {
+      "type": "input",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[2]/div/div/div/form/span/section/div/div/div/div[1]/div[2]/div/div[1]/div/div[1]/input",
+      "text": "{{random_last_name}}"
+    },
+    { "type": "sleep", "seconds": 1.5 },
+
+    {
+      "type": "click",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[3]/div/div/div/div/button/span"
+    },
+    { "type": "sleep", "seconds": 1.2 },
+
+    {
+      "type": "click",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[2]/div/div/div/form/span/section/div/div/div[1]/div[1]/div[1]/div/div[1]/div/div[1]/div",
+      "dropdown": "month"
+    },
+    { "type": "sleep", "seconds": 1.5 },
+
+    {
+      "type": "input",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[2]/div/div/div/form/span/section/div/div/div[1]/div[1]/div[2]/div/div[1]/div[1]/div/div[1]/input",
+      "text": "{{random_day}}"
+    },
+    { "type": "sleep", "seconds": 1.5 },
+
+    {
+      "type": "input",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[2]/div/div/div/form/span/section/div/div/div[1]/div[1]/div[3]/div/div[1]/div[1]/div/div[1]/input",
+      "text": "{{random_year}}"
+    },
+    { "type": "sleep", "seconds": 1.5 },
+
+    {
+      "type": "click",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[2]/div/div/div/form/span/section/div/div/div[2]/div[1]/div[1]/div/div[1]/div",
+      "dropdown": "gender"
+    },
+    { "type": "sleep", "seconds": 1.5 },
+
+    {
+      "type": "click",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[3]/div/div/div/div/button/span"
+    },
+    { "type": "sleep", "seconds": 1.2 },
+
+    {
+      "type": "input",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[2]/div/div/div/form/span/section/div/div/div/div[1]/div[1]/div[1]/div/div[1]/input",
+      "text": "{{random_email}}"
+    },
+    { "type": "sleep", "seconds": 1.5 },
+
+    {
+      "type": "click",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[3]/div/div[1]/div/div/button/span"
+    },
+    { "type": "sleep", "seconds": 1.5 },
+
+    {
+      "type": "input",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[2]/div/div/div/form/span/section/div/div/div/div[1]/div/div/div[1]/div/div[1]/div/div[1]/input",
+      "text": "{{random_password}}"
+    },
+    { "type": "sleep", "seconds": 1.5 },
+
+    {
+      "type": "input",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[2]/div/div/div/form/span/section/div/div/div/div[1]/div/div/div[2]/div/div[1]/div/div[1]/input",
+      "text": "{{random_password}}"
+    },
+    { "type": "sleep", "seconds": 1.5 },
+
+    {
+      "type": "click",
+      "by": "xpath",
+      "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[3]/div/div/div/div/button/span"
+    },
+
+    { "type": "sleep", "seconds": 5 }
   ]
 }
