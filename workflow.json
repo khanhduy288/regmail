@@ -1,0 +1,8 @@
+{
+  "steps": [
+    { "type": "get", "url": "https://accounts.google.com" },
+    { "type": "sleep", "seconds": 3 },
+    { "type": "click", "by": "xpath", "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[3]/div/div[2]/div/div/div[1]/div/button/span" },
+    { "type": "sleep", "seconds": 500 }
+  ]
+}

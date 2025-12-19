@@ -1,0 +1,77 @@
+[
+  {
+    "timestamp": 1766141033.6638982,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "success"
+  },
+  {
+    "timestamp": 1766141052.8299575,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "success"
+  },
+  {
+    "timestamp": 1766141069.430456,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "success"
+  },
+  {
+    "timestamp": 1766141252.4992385,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "success"
+  },
+  {
+    "timestamp": 1766141268.9839845,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "success"
+  },
+  {
+    "timestamp": 1766165510.6521673,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766165518.3740842,
+    "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766165525.9987338,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766165533.6285899,
+    "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766165756.2282014,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766165768.38459,
+    "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766165896.9392705,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766165909.0630596,
+    "proxy": "181.214.13.223:6064:cxhytyoh:s1lnkdebw8bs",
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766165921.1331725,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "failed"
+  },
+  {
+    "timestamp": 1766166371.8275115,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "status": "success"
+  }
+]

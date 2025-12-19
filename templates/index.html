@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Automation Tool Control Panel</title>
+
+<style>
+:root {
+  --bg: #0f172a;
+  --panel: #020617;
+  --border: #1e293b;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --green: #22c55e;
+  --red: #ef4444;
+  --blue: #38bdf8;
+}
+
+* { box-sizing: border-box }
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 20px;
+}
+
+.box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 9px 10px;
+  margin-top: 6px;
+  background: #020617;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+}
+
+textarea {
+  min-height: 120px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-save { background: var(--blue); color: #020617 }
+.btn-start { background: var(--green); color: #020617 }
+.btn-stop { background: var(--red); color: #020617 }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 10px;
+}
+td, th {
+  border-bottom: 1px solid var(--border);
+  padding: 6px;
+  text-align: left;
+}
+pre {
+  background: #000;
+  border: 1px solid var(--border);
+  padding: 12px;
+  height: 260px;
+  overflow: auto;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🛠 Automation Tool – Control Panel</h2>
+
+<!-- SETTINGS -->
+<div class="box">
+  <h3>⚙️ General Settings</h3>
+  <label>Delay (seconds)</label>
+  <input type="number" id="delay" value="{{ settings.delay }}">
+  <label>
+    <input type="checkbox" id="headless"
+    {% if settings.headless %}checked{% endif %}>
+    Headless
+  </label>
+  <br>
+  <button class="btn-save" onclick="saveSettings()">💾 Save settings</button>
+</div>
+
+<!-- PROXY -->
+<div class="box">
+  <h3>🌍 Proxy List</h3>
+
+  <label>Nhập / sửa proxy (mỗi dòng 1 proxy)</label>
+  <textarea id="proxies" placeholder="ip:port:user:pass"></textarea>
+  <br>
+  <button class="btn-save" onclick="saveProxies()">💾 Save proxies</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Proxy</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="proxyTable"></tbody>
+  </table>
+</div>
+
+<!-- CONTROL -->
+<div class="box">
+  <h3>▶ Tool Control</h3>
+  <button class="btn-start" onclick="start()">▶ Start</button>
+  <button class="btn-stop" onclick="stop()">■ Stop</button>
+</div>
+
+<!-- LOG -->
+<div class="box">
+  <h3>📜 Log</h3>
+  <pre id="log">Waiting...</pre>
+</div>
+
+<script>
+function saveSettings() {
+  fetch("/settings", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      delay: delay.value,
+      headless: headless.checked
+    })
+  });
+}
+
+function saveProxies() {
+  fetch("/proxy", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ proxies: proxies.value })
+  }).then(loadProxies);
+}
+
+function loadProxies() {
+  fetch("/proxies")
+    .then(r=>r.json())
+    .then(data=>{
+      let text = "";
+      let rows = "";
+      data.forEach(p=>{
+        text += p.proxy + "\n";
+        rows += `
+          <tr>
+            <td>${p.proxy}</td>
+            <td>${p.status || ""}</td>
+            <td>
+              <button onclick="delProxy(${p.id})">❌</button>
+            </td>
+          </tr>`;
+      });
+      proxies.value = text.trim();
+      proxyTable.innerHTML = rows;
+    });
+}
+
+function delProxy(id) {
+  fetch("/proxy/" + id, { method: "DELETE" })
+    .then(loadProxies);
+}
+
+function start(){ fetch("/start",{method:"POST"}) }
+function stop(){ fetch("/stop",{method:"POST"}) }
+
+function refreshStatus(){
+  fetch("/status").then(r=>r.json()).then(d=>{
+    log.textContent = d.log.slice(-80).join("\n");
+  });
+}
+
+loadProxies();
+setInterval(refreshStatus, 5000);
+</script>
+
+</body>
+</html>
