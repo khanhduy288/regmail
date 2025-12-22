@@ -116,6 +116,6 @@
       "value": "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[3]/div/div/div/div/button/span"
     },
 
-    { "type": "sleep", "seconds": 5 }
+    { "type": "sleep", "seconds": 1000 }
   ]
 }

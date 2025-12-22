@@ -5,6 +5,8 @@ from flask import Flask, jsonify, request, render_template
 import random
 import os
 import shutil
+from selenium.webdriver.chrome.options import Options as ChromeOptions
+from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.common.exceptions import StaleElementReferenceException
 from selenium import webdriver
@@ -66,6 +68,52 @@ def human_typing(el, text):
         time.sleep(random.uniform(0.05, 0.2))
 
 # ================== SELENIUM ==================
+def get_browser_ip(driver, timeout=10):
+    try:
+        driver.get("https://ipinfo.io/ip")
+        WebDriverWait(driver, timeout).until(
+            EC.presence_of_element_located((By.TAG_NAME, "body"))
+        )
+        ip = driver.find_element(By.TAG_NAME, "body").text.strip()
+        return ip
+    except:
+        return None
+
+
+
+def setup_chrome(proxy=None):
+    options = ChromeOptions()
+
+    options.add_argument("--disable-blink-features=AutomationControlled")
+    options.add_argument("--start-maximized")
+
+    # chống crash
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
+
+    # profile riêng mỗi lần
+    profile_dir = os.path.abspath(
+        f"chrome_profiles/{int(time.time()*1000)}"
+    )
+    options.add_argument(f"--user-data-dir={profile_dir}")
+
+    # proxy qua extension
+    if proxy:
+        ext_path = create_proxy_extension(proxy)
+        options.add_argument(f"--load-extension={ext_path}")
+
+    driver = webdriver.Chrome(options=options)
+
+    driver.execute_cdp_cmd(
+        "Page.addScriptToEvaluateOnNewDocument",
+        {
+            "source": "Object.defineProperty(navigator,'webdriver',{get:()=>undefined});"
+        }
+    )
+
+    return driver
+
+
 def setup_edge(proxy=None):
     edge_options = EdgeOptions()
     edge_options.add_argument("--disable-blink-features=AutomationControlled")
@@ -191,58 +239,130 @@ def run_workflow(driver):
         else: raise Exception(f"Unknown step type: {t}")
 
 # ================== PROXY EXT ==================
-def create_proxy_extension(proxy, ext_dir="proxy_ext"):
+def create_proxy_extension(proxy):
     host, port, user, pwd = proxy.split(":")
-    if os.path.exists(ext_dir): shutil.rmtree(ext_dir)
-    os.makedirs(ext_dir)
-    with open(os.path.join(ext_dir, "manifest.json"), "w", encoding="utf-8") as f:
-        f.write("""{
-"version": "1.0","manifest_version": 2,"name": "Proxy Auth Extension",
-"permissions":["proxy","tabs","unlimitedStorage","storage","<all_urls>","webRequest","webRequestBlocking"],
-"background":{"scripts":["background.js"]}}""")
-    bg = f"""
-var config = {{mode:"fixed_servers",rules:{{singleProxy:{{scheme:"http",host:"{host}",port:parseInt({port})}}}}}};
-chrome.proxy.settings.set({{ value: config, scope: "regular" }}, function() {{}});
+
+    safe_name = proxy.replace(":", "_")
+    ext_dir = os.path.abspath(f"proxy_ext/{safe_name}")
+    os.makedirs(ext_dir, exist_ok=True)
+
+    manifest_path = os.path.join(ext_dir, "manifest.json")
+    bg_path = os.path.join(ext_dir, "background.js")
+
+    if not os.path.exists(manifest_path):
+        with open(manifest_path, "w", encoding="utf-8") as f:
+            f.write("""{
+  "version": "1.0",
+  "manifest_version": 2,
+  "name": "Proxy Auth Extension",
+  "permissions": [
+    "proxy",
+    "tabs",
+    "unlimitedStorage",
+    "storage",
+    "<all_urls>",
+    "webRequest",
+    "webRequestBlocking"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  }
+}""")
+
+    with open(bg_path, "w", encoding="utf-8") as f:
+        f.write(f"""
+var config = {{
+  mode: "fixed_servers",
+  rules: {{
+    singleProxy: {{
+      scheme: "http",
+      host: "{host}",
+      port: parseInt({port})
+    }}
+  }}
+}};
+chrome.proxy.settings.set({{value: config, scope: "regular"}}, function() {{}});
+
 chrome.webRequest.onAuthRequired.addListener(
-    function(details){{return {{authCredentials:{{username:"{user}",password:"{pwd}"}}}};}},
-    {{ urls: ["<all_urls>"] }}, ["blocking"]);
-"""
-    with open(os.path.join(ext_dir, "background.js"), "w", encoding="utf-8") as f: f.write(bg)
-    return os.path.abspath(ext_dir)
+  function(details) {{
+    return {{
+      authCredentials: {{
+        username: "{user}",
+        password: "{pwd}"
+      }}
+    }};
+  }},
+  {{urls: ["<all_urls>"]}},
+  ["blocking"]
+);
+""")
+
+    return ext_dir
 
 # ================== TOOL WORKER ==================
 def tool_worker():
     TOOL_STATUS["running"] = True
     TOOL_STATUS["log"].append("Tool started")
-    idx = 0
+
     while TOOL_STATUS["running"]:
+        driver = None
+        proxy = None
         try:
             proxy = get_random_proxy()
-            TOOL_STATUS["log"].append(f"Using proxy: {proxy}")
-            driver = setup_edge(proxy)
-            ok = True
-            try:
-                run_workflow(driver)
-                TOOL_STATUS["log"].append("✔ Workflow executed")
-            except Exception as e:
-                ok = False
-                TOOL_STATUS["log"].append(f"❌ Workflow failed: {e}")
-            time.sleep(SETTINGS["delay"])
-            driver.quit()
+            TOOL_STATUS["log"].append(f"🧩 Try proxy: {proxy}")
+
+            # === 1. MỞ CHROME CÓ PROXY ===
+            driver = setup_chrome(proxy)
+            ip = get_browser_ip(driver)
+
+            TOOL_STATUS["log"].append(f"🌍 IP with proxy: {ip}")
+
+            # === 2. PROXY FAIL → FALLBACK IP THẬT ===
+            if not ip or ip.startswith("171."):
+                TOOL_STATUS["log"].append("⚠️ Proxy failed → fallback REAL IP")
+                try:
+                    driver.quit()
+                except:
+                    pass
+
+                driver = setup_chrome(proxy=None)
+                ip = get_browser_ip(driver)
+
+                TOOL_STATUS["log"].append(f"🌍 Fallback IP: {ip}")
+
+            # === 3. CHROME LÚC NÀY CHẮC CHẮN ĐANG BẬT ===
+            if not ip:
+                TOOL_STATUS["log"].append("❌ Cannot detect IP → skip job")
+                driver.quit()
+                continue
+
+            # === 4. RUN WORKFLOW ===
+            run_workflow(driver)
+            TOOL_STATUS["log"].append("✔ Workflow executed")
+
             append_result({
                 "timestamp": time.time(),
                 "proxy": proxy,
+                "ip": ip,
                 "email": CURRENT_ACCOUNT.get("email"),
                 "password": CURRENT_ACCOUNT.get("password"),
-                "status": "success" if ok else "failed"
+                "status": "success"
             })
-            CURRENT_ACCOUNT["email"] = None
-            CURRENT_ACCOUNT["password"] = None
+
         except Exception as e:
             TOOL_STATUS["log"].append(f"❌ Error: {e}")
+
+        finally:
             CURRENT_ACCOUNT["email"] = None
             CURRENT_ACCOUNT["password"] = None
+            if driver:
+                try:
+                    driver.quit()
+                except:
+                    pass
+
         time.sleep(1)
+
     TOOL_STATUS["running"] = False
     TOOL_STATUS["log"].append("Tool stopped")
 

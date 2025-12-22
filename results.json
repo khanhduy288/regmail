@@ -569,5 +569,19 @@
     "email": null,
     "password": null,
     "status": "failed"
+  },
+  {
+    "timestamp": 1766186519.3084211,
+    "proxy": "191.96.117.41:6796:cxhytyoh:s1lnkdebw8bs",
+    "email": "namphan19908aps",
+    "password": "Xgsuxa6200",
+    "status": "success"
+  },
+  {
+    "timestamp": 1766186584.8413837,
+    "proxy": "146.103.44.150:6702:cxhytyoh:s1lnkdebw8bs",
+    "email": "binhbui1996q5d4",
+    "password": "Uxhujv7244",
+    "status": "success"
   }
 ]
